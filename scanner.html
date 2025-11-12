@@ -1,0 +1,404 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times; color: #777d90; -webkit-text-stroke: #777d90; background-color: #ffffff; background-color: rgba(255, 255, 255, 0)}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times; color: #777d90; -webkit-text-stroke: #777d90; background-color: #ffffff; background-color: rgba(255, 255, 255, 0); min-height: 18.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 14.0px 'Times New Roman'; font-kerning: none}
+    span.Apple-tab-span {white-space:pre}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Student ID Scanner&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes pulse {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>0%, 100% { opacity: 1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>50% { opacity: 0.5; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-4xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Main Card --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-lg shadow-xl p-6 mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-between items-start mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h1 class="text-3xl font-bold text-gray-800 mb-2 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"&gt;&lt;/path&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"&gt;&lt;/path&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Student ID Scanner</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="text-gray-600"&gt;Continuous QR code scanning with auto-logging&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button onclick="toggleSettings()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"&gt;&lt;/path&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"&gt;&lt;/path&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Settings Panel --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="settingsPanel" class="bg-gray-50 rounded-lg p-4 mb-4 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h3 class="font-semibold text-gray-800 mb-3"&gt;Settings&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;Google Sheets Web App URL&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="sheetsUrl" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-gray-500 mt-1"&gt;Deploy Google Apps Script as Web App&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;Late Time Threshold (24hr format)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="time" id="lateTime" value="08:00" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;School Name (for late pass)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="schoolName" value="School Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="checkbox" id="printLatePass" checked class="w-4 h-4 text-indigo-600 rounded"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label class="text-sm font-medium text-gray-700"&gt;Print late passes automatically&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button onclick="saveSettings()" class="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>Save Settings</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Alert Messages --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="alertContainer"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Scanner --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="scannerContainer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button onclick="startScanning()" id="startBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"&gt;&lt;/path&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Start Continuous Scanning</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="videoContainer" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;video id="video" class="w-full rounded-lg mb-4" playsinline&gt;&lt;/video&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="w-2 h-2 bg-white rounded-full animate-pulse"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>SCANNING</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;canvas id="canvas" class="hidden"&gt;&lt;/canvas&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button onclick="stopScanning()" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Stop Scanning</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Entry Log --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-lg shadow-xl p-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="text-2xl font-bold text-gray-800 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Today's Entries (&lt;span id="entryCount"&gt;0&lt;/span&gt;)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="entriesTable" class="overflow-x-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-gray-500 text-center py-8"&gt;No entries yet. Start scanning to record entries.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let video, canvas, context;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let scanning = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let scanInterval;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let lastScannedCode = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let entries = [];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Load settings and entries on page load</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.onload = function() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>loadSettings();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>loadEntries();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>updateEntriesTable();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function loadSettings() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const settings = localStorage.getItem('scannerSettings');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (settings) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const parsed = JSON.parse(settings);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('sheetsUrl').value = parsed.sheetsUrl || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('lateTime').value = parsed.lateTime || '08:00';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('schoolName').value = parsed.schoolName || 'School Name';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('printLatePass').checked = parsed.printLatePass !== false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function saveSettings() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const settings = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>sheetsUrl: document.getElementById('sheetsUrl').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>lateTime: document.getElementById('lateTime').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>schoolName: document.getElementById('schoolName').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>printLatePass: document.getElementById('printLatePass').checked</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.setItem('scannerSettings', JSON.stringify(settings));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showAlert('Settings saved successfully!', 'success');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>toggleSettings();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function toggleSettings() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const panel = document.getElementById('settingsPanel');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>panel.classList.toggle('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function loadEntries() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const stored = localStorage.getItem('studentEntries');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (stored) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>entries = JSON.parse(stored);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function saveEntries() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.setItem('studentEntries', JSON.stringify(entries));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function startScanning() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const stream = await navigator.mediaDevices.getUserMedia({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('scannerContainer').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('videoContainer').classList.remove('hidden');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>video = document.getElementById('video');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>canvas = document.getElementById('canvas');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>context = canvas.getContext('2d');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>video.srcObject = stream;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>video.play();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scanning = true;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>scanInterval = setInterval(scanQRCode, 300);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showAlert('Camera access denied. Please allow camera permissions.', 'error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error('Camera error:', err);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function stopScanning() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (video &amp;&amp; video.srcObject) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const tracks = video.srcObject.getTracks();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tracks.forEach(track =&gt; track.stop());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>video.srcObject = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (scanInterval) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>clearInterval(scanInterval);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>scanning = false;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('scannerContainer').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('videoContainer').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function scanQRCode() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!video || !canvas) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (video.readyState === video.HAVE_ENOUGH_DATA) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>canvas.width = video.videoWidth;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>canvas.height = video.videoHeight;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>context.drawImage(video, 0, 0, canvas.width, canvas.height);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const imageData = context.getImageData(0, 0, canvas.width, canvas.height);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const code = jsQR(imageData.data, imageData.width, imageData.height);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (code &amp;&amp; code.data !== lastScannedCode) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>handleScan(code.data);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function handleScan(data) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lastScannedCode = data;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>lastScannedCode = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, 500);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const now = new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const settings = JSON.parse(localStorage.getItem('scannerSettings') || '{}');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const currentTime = now.toTimeString().slice(0, 5);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const isLate = currentTime &gt; (settings.lateTime || '08:00');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const entry = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>id: Date.now(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>studentId: data,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timestamp: now.toLocaleString(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>date: now.toLocaleDateString(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>time: now.toLocaleTimeString(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>status: isLate ? 'Late' : 'On Time'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>entries.unshift(entry);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>saveEntries();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>updateEntriesTable();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Send to Google Sheets</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>await sendToGoogleSheets(entry);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Print late pass if needed</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (isLate &amp;&amp; settings.printLatePass) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>printLatePass(entry);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showAlert(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>isLate ? `LATE - Student ID: ${data}` : `On Time - Student ID: ${data}`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>isLate ? 'warning' : 'success'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function sendToGoogleSheets(entry) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const settings = JSON.parse(localStorage.getItem('scannerSettings') || '{}');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!settings.sheetsUrl) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.log('No Google Sheets URL configured');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const formData = new URLSearchParams();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formData.append('studentId', entry.studentId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formData.append('date', entry.date);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formData.append('time', entry.time);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formData.append('status', entry.status);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>formData.append('timestamp', entry.timestamp);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>await fetch(settings.sheetsUrl, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  <span class="Apple-tab-span">	</span></span>method: 'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> <span class="Apple-tab-span">	</span> </span>headers: { 'Content-Type': 'application/x-www-form-urlencoded' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> <span class="Apple-tab-span">	</span> </span>body: formData.toString(),</span></p>
+<p class="p1"><span class="s1">})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-tab-span">	</span>.then(res =&gt; res.text())</span></p>
+<p class="p1"><span class="s1"><span class="Apple-tab-span">	</span>.then(text =&gt; console.log('Response:', text))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-tab-span">	</span>.catch(err =&gt; console.error('Error sending to Sheets:', err));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.log('Data sent to Google Sheets');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error('Failed to send to Google Sheets:', err);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function printLatePass(entry) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const settings = JSON.parse(localStorage.getItem('scannerSettings') || '{}');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const printWindow = window.open('', '', 'width=300,height=400');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>printWindow.document.write(`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;html&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;title&gt;Late Pass&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>body { font-family: monospace; text-align: center; padding: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>h1 { font-size: 24px; margin: 10px 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.title { font-size: 18px; font-weight: bold; margin: 20px 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.info { text-align: left; margin: 20px 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.info div { margin: 5px 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h1&gt;${settings.schoolName || 'School Name'}&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="title"&gt;</span><span class="s2">═══</span><span class="s1"> LATE PASS </span><span class="s2">═══</span><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="info"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;Student ID: ${entry.studentId}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;Date: ${entry.date}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;Time: ${entry.time}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;Status: LATE&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;Please report to the office.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/html&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>printWindow.document.close();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>printWindow.print();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>printWindow.close();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function updateEntriesTable() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const today = new Date().toLocaleDateString();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const todayEntries = entries.filter(e =&gt; e.date === today);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('entryCount').textContent = todayEntries.length;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const tableContainer = document.getElementById('entriesTable');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (entries.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tableContainer.innerHTML = '&lt;p class="text-gray-500 text-center py-8"&gt;No entries yet. Start scanning to record entries.&lt;/p&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const tableHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;table class="w-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tr class="border-b-2 border-gray-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;th class="text-left py-3 px-4 font-semibold text-gray-700"&gt;Student ID&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;th class="text-left py-3 px-4 font-semibold text-gray-700"&gt;Time&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;th class="text-left py-3 px-4 font-semibold text-gray-700"&gt;Status&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;tbody&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>${entries.slice(0, 20).map(entry =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;tr class="border-b border-gray-100 hover:bg-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;td class="py-3 px-4 font-mono text-sm"&gt;${entry.studentId}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;td class="py-3 px-4 text-sm"&gt;${entry.time}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;td class="py-3 px-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;span class="text-xs font-semibold px-2 py-1 rounded ${</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>entry.status === 'Late'<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>? 'bg-yellow-100 text-yellow-800'<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>: 'bg-green-100 text-green-800'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>${entry.status}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`).join('')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/tbody&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>tableContainer.innerHTML = tableHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function showAlert(message, type) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const container = document.getElementById('alertContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const colors = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>success: 'bg-green-50 border-green-200 text-green-700',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>error: 'bg-red-50 border-red-200 text-red-700',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>warning: 'bg-yellow-50 border-yellow-200 text-yellow-700'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const alert = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>alert.className = `${colors[type]} border rounded-lg p-4 mb-4`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>alert.innerHTML = `&lt;p class="font-semibold"&gt;${message}&lt;/p&gt;`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>container.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>container.appendChild(alert);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>alert.remove();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, 3000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
